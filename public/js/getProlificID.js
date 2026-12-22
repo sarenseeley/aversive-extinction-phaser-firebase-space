@@ -14,7 +14,10 @@ if (window.location.search.indexOf('PROLIFIC_PID') > -1) {
 	var subjectID = getQueryVariable('PROLIFIC_PID');
 }
 else {
-   var subjectID = Math.floor(Math.random() * (2000000 - 0 + 1)) + 0;   // if no Prolific ID, generate random subject ID (for testing)
+   var subjectID = "";
+   while (!subjectID) {
+      subjectID = (window.prompt("Researcher: enter participant ID") || "").trim();
+   }
 };
 
 if (window.location.search.indexOf('STUDY_ID') > -1) {
@@ -23,11 +26,6 @@ if (window.location.search.indexOf('STUDY_ID') > -1) {
 else {
    var studyID = 0;    // if no Prolific ID, use study ID = 0 (for testing)
 };
-else {
-   var subjectID = "";
-   while (!subjectID) {
-      subjectID = (window.prompt("Researcher: enter participant ID") || "").trim();
-   }
-};
+
 console.log('prolific study ID: '+studyID);
 console.log('prolific subject ID: '+subjectID);
