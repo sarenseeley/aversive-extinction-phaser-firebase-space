@@ -1,4 +1,4 @@
-// helper function to get Prolific subject ID from url
+// helper function to get Prolific subject ID from url - UPDATED: now prompts for manual entry ID
 
 function getQueryVariable(variable) {
 	var query = window.location.search.substring(1);
