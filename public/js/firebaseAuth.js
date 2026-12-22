@@ -1,12 +1,9 @@
 // helper functions to enable firebase authorisation
 
 // sign in
-firebase.auth().signInAnonymously().catch(function(error) {
-	var errorCode = error.code;
-	var errorMessage = error.message;
-	console.log(errorCode);
-	console.log(errorMessage);
-});
+firebase.auth().setPersistence(firebase.auth.Auth.Persistence.NONE)
+  .then(function() { return firebase.auth().signInAnonymously(); })
+  .catch(function(error) { console.log(error.code, error.message); });
 
 // when signed in, get user ID
 var uid;  
