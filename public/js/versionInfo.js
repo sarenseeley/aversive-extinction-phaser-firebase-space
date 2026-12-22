@@ -1,13 +1,13 @@
 // set up variables describing this specific task version
 
 // task version
-var version = "av-ext-1";			    		// experiment version (used to create data collection in firestore)
+var version = "u01";			    		// experiment version (used to create data collection in firestore)
 var infoSheet = "../assets/participant-information-sheet-220311_amendment_accepted_220518.pdf";  
 var briefStudyDescr = "For this particular study, we will ask you play two games, and also "+
 					  "to answer some questions about your feelings, mood, and personal circumstances.";
 
 // are we debugging, or running for real?
-var debugging = true;							// !!set to "false" for real exp!!
+var debugging = false;							// !!set to "false" for real exp!!
 
 // time and payment info for this task version
 var approxTime = 20;   			 				// approx time to complete this version of the experiment (minutes)
