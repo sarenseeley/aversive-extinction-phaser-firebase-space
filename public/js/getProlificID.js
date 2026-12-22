@@ -23,6 +23,11 @@ if (window.location.search.indexOf('STUDY_ID') > -1) {
 else {
    var studyID = 0;    // if no Prolific ID, use study ID = 0 (for testing)
 };
-
+else {
+   var subjectID = "";
+   while (!subjectID) {
+      subjectID = (window.prompt("Researcher: enter participant ID") || "").trim();
+   }
+};
 console.log('prolific study ID: '+studyID);
 console.log('prolific subject ID: '+subjectID);
