@@ -56,8 +56,7 @@ export default class NextStageScene2 extends Phaser.Scene {
     }
     
     nextScene() {
-        window.location = "https://app.prolific.co/submissions/complete?cc=7BD92407";
-    } 
+document.body.innerHTML = "<h2 style='color:white;background:black;padding:2em'>Finished. Please tell the researcher.</h2>";    } 
 }
 
 // generic function to create button labels
