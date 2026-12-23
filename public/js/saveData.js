@@ -30,10 +30,11 @@ var saveConsent = function(){
 
 // function to save initial data
 var saveStartData = function(startTime){
-  db.collection('tasks').doc('av-ext').collection(version).doc(uid).update({
+  db.collection('tasks').doc('av-ext').collection(version).doc(uid).set({
+    prolificSubID: subjectID,     // participant ID, saved here too in case consent is skipped
     taskStartTimePhaser: startTime,
     expCompleted: 0
-  });
+  }, {merge: true});
   // initialize data-storage collections
   db.collection('tasks').doc('av-ext').collection(version).doc(uid).collection('task-data').doc('data').set({init: 1});
   db.collection('tasks').doc('av-ext').collection(version).doc(uid).collection('post-task-data').doc('data').set({init: 1});
